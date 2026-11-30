@@ -100,6 +100,9 @@ hl.config({
         -- the screens were off, so on-resume never ran.
         key_press_enables_dpms = true,
         mouse_move_enables_dpms = true,
+        -- Give focus to a window that asks for it (a browser opening a
+        -- link), switching workspace or closing the special workspace.
+        focus_on_activate = true,
     },
 })
 
