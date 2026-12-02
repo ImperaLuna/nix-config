@@ -101,6 +101,8 @@
     enableGlobalCompInit = false;
     promptInit = "";
   };
+  # NixOS installs nano by default. The editor is nvim, from Home Manager.
+  programs.nano.enable = false;
   environment.systemPackages = with pkgs; [
     bind
     iputils
