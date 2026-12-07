@@ -48,12 +48,45 @@
           "$@"
       '';
     };
-    stremioNativePackage = pkgs.stremio-linux-shell.overrideAttrs (oldAttrs: {
-      nativeBuildInputs = (oldAttrs.nativeBuildInputs or [ ]) ++ [ pkgs.nodejs ];
-      postPatch = (oldAttrs.postPatch or "") + ''
-        node ${patchStremioServer} data/server.js
+    # Patch the built package instead of overriding its source. An override
+    # changes the derivation, so every nixpkgs bump recompiled the whole Rust
+    # app. This way the stock build downloads (cache.numtide.com carries it,
+    # cache.nixos.org skips it as unfree) and only server.js and the launcher
+    # are made here. The stock launcher pins SERVER_PATH to its own server.js
+    # with --prefix, so it can't be overridden from outside: wrap the stock
+    # inner script again, with the stock wrapper's arguments and our path.
+    stockStremio = pkgs.stremio-linux-shell;
+    stremioNativePackage = pkgs.stdenvNoCC.mkDerivation {
+      pname = "stremio-linux-shell-patched";
+      inherit (stockStremio) version;
+      dontUnpack = true;
+      nativeBuildInputs = [
+        pkgs.nodejs
+        pkgs.lndir
+        pkgs.wrapGAppsHook4
+      ];
+      buildInputs = stockStremio.buildInputs;
+      dontWrapGApps = true;
+      installPhase = ''
+        runHook preInstall
+        mkdir -p $out/bin $out/libexec/stremio $out/share
+        lndir -silent ${stockStremio}/share $out/share
+        install -m644 ${stockStremio}/libexec/stremio/server.js $out/libexec/stremio/server.js
+        node ${patchStremioServer} $out/libexec/stremio/server.js
+        # Execs the stock binary; it reads the server path from SERVER_PATH.
+        install -m755 ${stockStremio}/bin/.stremio-wrapped $out/bin/stremio
+        runHook postInstall
       '';
-    });
+      preFixup = ''
+        wrapGApp $out/bin/stremio \
+          --prefix XDG_DATA_DIRS : "${stockStremio}/share/gsettings-schemas/${stockStremio.name}" \
+          --prefix XDG_DATA_DIRS : "${stockStremio}/share" \
+          --prefix LD_LIBRARY_PATH : "${pkgs.lib.makeLibraryPath [ pkgs.addDriverRunpath.driverLink ]}" \
+          --prefix PATH : "${pkgs.lib.makeBinPath [ pkgs.nodejs ]}" \
+          --prefix ANV_DEBUG : "video-decode,video-encode" \
+          --set SERVER_PATH "$out/libexec/stremio/server.js"
+      '';
+    };
     stremio = pkgs.writeShellApplication {
       name = "stremio";
       runtimeInputs = [
