@@ -28,16 +28,19 @@
     };
 
     # The Nova rebuild (private repo; `upgrade` passes the gh token).
-    # Its UI is nova-ui (GPUI, Nova's packaging/nix/nova-ui.nix), built
-    # from source on Nova's nixpkgs pin.
+    # Its UI is nova-ui (GPUI, Nova's packaging/nix/nova-ui.nix).
     #
-    # Keeps its own nixpkgs pin on purpose. Nova's CI runs on this PC and
-    # builds each PR against that pin, and main gets the same tree as the PR
-    # when it merges, so `upgrade` and nova-auto-update find Nova already
-    # built in the store. Following our nixpkgs changed every hash, so each
-    # update compiled Nova and all its Rust dependencies again.
+    # Keeps its own nixpkgs pin on purpose. Nova's cache workflow
+    # (.github/workflows/cache.yml) builds `nova` and `nova-ui` on each main
+    # commit against that pin and pushes them to the nova-de cache. Following
+    # our nixpkgs would change their hashes and miss the cache, so every
+    # update would compile Nova and all its Rust dependencies here.
+    # Follows the `cached` branch, which that workflow moves to each main
+    # commit once it is in the cache, so an update never pins a commit whose
+    # build is still running. The nova-files follow below changes neither
+    # package's hash.
     nova-rebuild = {
-      url = "github:ImperaLuna/Nova";
+      url = "github:ImperaLuna/Nova/cached";
       inputs.nova-files.follows = "nova-files";
     };
 
