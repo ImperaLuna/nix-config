@@ -1,12 +1,14 @@
 { pkgs, ... }:
 
 # Brings each merge to Nova's main onto this PC within about an hour
-# (IMP-221): an hourly timer updates the nova-rebuild input to main,
-# commits flake.lock, applies the config (nixos-apply) and restarts Nova.
+# (IMP-221): an hourly timer updates the nova-rebuild input to the head of
+# Nova's `cached` branch, the newest main commit already in the nova-de
+# cache (flake.nix), so the update downloads Nova instead of compiling it.
+# It commits flake.lock, applies the config (nixos-apply) and restarts Nova.
 # If the switch fails, or Nova doesn't come back up, it puts the old
 # flake.lock back, rolls back (nixos-rollback) when the system had already
-# switched, and doesn't try that commit again; a newer main is tried as
-# usual. It waits while a CI runner has a job, and leaves nix-config alone
+# switched, and doesn't try that commit again; a newer one is tried as
+# usual. It leaves nix-config alone
 # while it has uncommitted changes (someone is editing it). Every run logs
 # one line to the journal (`journalctl --user -u nova-auto-update`);
 # updates and failures also show a notification.
@@ -30,8 +32,9 @@ let
       }
       locked() { jq -r --arg input "$input" '.nodes[$input].locked.rev' "$config/flake.lock"; }
 
-      if ! main=$(gh api "repos/$github_repo/commits/main" --jq .sha); then
-        echo "skip: can't ask GitHub for main"
+      # `main` is the newest main commit in the cache: `cached`'s head.
+      if ! main=$(gh api "repos/$github_repo/commits/cached" --jq .sha); then
+        echo "skip: can't ask GitHub for the cached branch"
         exit 0
       fi
       # The revision Nova records (share/nova/revision) once it's installed
@@ -49,17 +52,6 @@ let
         echo "skip: nix-config has uncommitted changes"
         exit 0
       fi
-      # The switch restarts nothing the runners use, but a job's build
-      # shares the CPU and nix daemon with it.
-      if ! busy=$(gh api "repos/$github_repo/actions/runners" --jq '[.runners[] | select(.busy)] | length'); then
-        echo "skip: can't ask GitHub whether the CI runners are busy"
-        exit 0
-      fi
-      if [ "$busy" != 0 ]; then
-        echo "skip: $busy CI runner(s) busy"
-        exit 0
-      fi
-
       cp "$config/flake.lock" "$state/flake.lock.before"
       previous=$(locked)
       if [ "$previous" != "$main" ]; then
@@ -122,7 +114,7 @@ in
     home.packages = [ update ];
 
     systemd.user.services.nova-auto-update = {
-      Unit.Description = "Update Nova to its main branch and apply nix-config";
+      Unit.Description = "Update Nova to its cached main and apply nix-config";
       Service = {
         Type = "oneshot";
         ExecStart = "${update}/bin/nova-auto-update";
@@ -130,7 +122,7 @@ in
     };
 
     systemd.user.timers.nova-auto-update = {
-      Unit.Description = "Update Nova to its main branch hourly";
+      Unit.Description = "Update Nova to its cached main hourly";
       Timer = {
         OnCalendar = "hourly";
         RandomizedDelaySec = "5m";
