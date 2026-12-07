@@ -484,6 +484,7 @@
       },
       "original": {
         "owner": "ImperaLuna",
+        "ref": "cached",
         "repo": "Nova",
         "type": "github"
       }
