@@ -18,7 +18,7 @@
         '';
       };
 
-      # xwayland-satellite makes the 1080p DP-2 the X11 primary, so Wine
+      # xwayland-satellite (and Hyprland's Xwayland) make DP-2 the X11 primary, so Wine
       # games size themselves for it. Keep the 1440p DP-1 primary. Run at
       # niri startup and keep watching: when DP-1 disconnects and returns
       # (monitor sleep), satellite loses track of it and leaves DP-2

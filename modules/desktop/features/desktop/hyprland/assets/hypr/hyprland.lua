@@ -18,6 +18,10 @@ hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
 hl.on("hyprland.start", function()
     hl.exec_cmd("dbus-update-activation-environment --systemd --all")
     hl.exec_cmd("nova")
+    -- Xwayland lists the 1440p DP-2 first and sets no primary, so Wine games
+    -- size themselves to 2560x1440 and draw in a corner of DP-1. Keep DP-1
+    -- primary (script lives in the niri feature).
+    hl.exec_cmd("xwayland-primary")
 end)
 -- Tray apps (Discord, Ferdium) start from ~/.config/autostart, after Nova.
 
