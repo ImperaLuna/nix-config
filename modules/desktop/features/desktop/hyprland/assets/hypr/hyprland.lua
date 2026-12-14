@@ -6,21 +6,23 @@ local browser = "zen-beta"
 local dropcaps = "/run/current-system/sw/bin/setpriv --ambient-caps=-all --inh-caps=-all "
 
 -- Monitors
--- DP-1 is a dual-mode panel (4K 240 Hz or 1080p 480 Hz, switched in its OSD).
--- highres takes the largest mode, then the highest refresh, so both work.
--- auto-right keeps DP-2 flush against it whatever width DP-1 has.
-hl.monitor({ output = "DP-1", mode = "highres", position = "1920x0", scale = 1.25, vrr = 0 })
-hl.monitor({ output = "DP-2", mode = "highres", position = "auto-right", scale = 1, vrr = 0 })
-hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
+-- Matched by EDID description, not connector, so moving a cable to another
+-- port keeps the layout. The 32X3A OLED is a dual-mode panel (4K 240 Hz or
+-- 1080p 480 Hz, switched in its OSD). highres takes the largest mode, then
+-- the highest refresh, so both work. Every other screen (the 27-inch
+-- Samsung) goes flush to its right at its best mode.
+local main_monitor = "desc:Technical Concepts Ltd 32X3A P2623004639"
+hl.monitor({ output = main_monitor, mode = "highres", position = "1920x0", scale = 1.25, vrr = 0 })
+hl.monitor({ output = "", mode = "highres", position = "auto-right", scale = 1, vrr = 0 })
 
 -- Startup. UWSM normally starts nova.service through graphical-session.target.
 -- `nova` starts it when needed and does nothing if it is already running.
 hl.on("hyprland.start", function()
     hl.exec_cmd("dbus-update-activation-environment --systemd --all")
     hl.exec_cmd("nova")
-    -- Xwayland lists the 1440p DP-2 first and sets no primary, so Wine games
-    -- size themselves to 2560x1440 and draw in a corner of DP-1. Keep DP-1
-    -- primary (script lives in the niri feature).
+    -- Xwayland lists the 1440p Samsung first and sets no primary, so Wine
+    -- games size themselves to 2560x1440 and draw in a corner of the OLED.
+    -- Keep the OLED primary (script lives in the niri feature).
     hl.exec_cmd("xwayland-primary")
 end)
 -- Tray apps (Discord, Ferdium) start from ~/.config/autostart, after Nova.
@@ -86,7 +88,7 @@ hl.config({
     -- the app under the cursor, even with SUPER held. Take every tick and
     -- rate-limit in the wheel binds below instead.
     binds = { scroll_event_delay = 0 },
-    -- DP-1 runs at scale 1.25. Without this, X11 apps (Proton games, Steam)
+    -- The OLED runs at scale 1.25. Without this, X11 apps (Proton games, Steam)
     -- render at 1x and get stretched, which blurs them. With it they draw at
     -- native pixels instead.
     xwayland = { force_zero_scaling = true },
@@ -138,7 +140,7 @@ hl.window_rule({ match = { class = "^(steam)$", title = "^(notificationtoasts)" 
 hl.window_rule({ match = { class = "^(steam)$", title = "^(notificationtoasts)" }, pin = true })
 -- Proton games get a steam_app_<id> class. Open them on workspace 1, which
 -- lives on the main monitor.
-hl.workspace_rule({ workspace = "1", monitor = "DP-1", default = true })
+hl.workspace_rule({ workspace = "1", monitor = main_monitor, default = true })
 hl.window_rule({ match = { class = "^(steam_app_\\d+)$" }, workspace = "1" })
 -- Keep games out of window groups. Battle.net once got grouped, WoW then
 -- opened as a tab in that group and skipped its fullscreen rule, and moving
