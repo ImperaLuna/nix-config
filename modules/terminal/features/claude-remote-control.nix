@@ -18,14 +18,16 @@
         };
         Service = {
           WorkingDirectory = "%h/Remote";
-          # A user unit can't wait on the system's network-online.target, so
-          # at boot claude started before DNS and failed. Wait for it here.
-          ExecStartPre = ''${pkgs.bash}/bin/bash -c "until ${pkgs.getent}/bin/getent hosts api.anthropic.com >/dev/null; do sleep 2; done"'';
-          TimeoutStartSec = "5min";
           # Login shell, so PATH and the claude binary match the interactive shell.
           # No pre-created session: each start would add one, and it is left
           # behind with a deleted environment after every restart.
-          ExecStart = ''${pkgs.bash}/bin/bash -lc "claude remote-control --no-create-session-in-dir"'';
+          # A user unit can't wait on the system's network-online.target, so
+          # at boot claude started before DNS and failed. Wait for DNS inside
+          # ExecStart, not ExecStartPre: a start-pre wait keeps the unit
+          # "starting", and nixos-rebuild switch blocks on it while
+          # NetworkManager is stopped, so the network stays down until the
+          # wait times out.
+          ExecStart = ''${pkgs.bash}/bin/bash -lc "until ${pkgs.getent}/bin/getent hosts api.anthropic.com >/dev/null; do sleep 2; done; exec claude remote-control --no-create-session-in-dir"'';
           Restart = "always";
           RestartSec = 10;
         };
