@@ -39,6 +39,14 @@
           iconHash = "sha256-TdBtyqLmbaXAr0PgJeH6pP60Wc543DU3RMJNK8+7vEY=";
           keywords = [ "issues" "tasks" ];
         }
+        {
+          id = "9f6e46b2-0fd2-41c0-812b-43a0d20deb7d";
+          name = "Home Assistant";
+          recipe = "home-assistant";
+          customUrl = "http://192.168.1.170:8123";
+          iconHash = "sha256-FOILyRIesCSOSyM86OIm99pFq0u1yY1ifIdiummt6qs=";
+          keywords = [ "home" "lights" "smart" "hass" ];
+        }
       ];
 
       # Ferdium only reads ferdium://service/<id> links on Windows; on Linux a
@@ -115,7 +123,7 @@
 
       sqlString = s: "'${lib.replaceStrings [ "'" ] [ "''" ] s}'";
 
-      serviceSettings = index: service: builtins.toJSON {
+      serviceSettings = index: service: builtins.toJSON ({
         recipeId = service.recipe;
         inherit (service) name;
         isEnabled = true;
@@ -129,7 +137,10 @@
         isMuted = false;
         isDarkModeEnabled = false;
         order = index;
-      };
+      } // lib.optionalAttrs (service ? customUrl) {
+        # Self-hosted recipes like Home Assistant need the server's address.
+        inherit (service) customUrl;
+      });
 
       seedSql = lib.concatImapStrings (index: service: ''
         INSERT INTO services (serviceId, name, recipeId, settings, created_at, updated_at)
