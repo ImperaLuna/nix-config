@@ -415,6 +415,10 @@ hl.bind("SUPER + ALT + L", hl.dsp.exec_cmd("nova lock"))
 hl.bind("SUPER + SHIFT + E", hl.dsp.exit())
 hl.bind("SUPER + SHIFT + P", hl.dsp.dpms({ action = "toggle" }))
 
+-- Front thumb button toggles Superwhisper dictation: click to start, click to stop.
+-- Superwhisper's own mouse shortcut is hold-only, so this calls its CLI.
+hl.bind("mouse:276", hl.dsp.exec_cmd("superwhisper record"), { description = "Toggle dictation" })
+
 -- Superwhisper dictation keys. The app writes its binds to this file from its
 -- settings (modules/desktop/features/apps/superwhisper.nix), because this
 -- directory is read-only.
