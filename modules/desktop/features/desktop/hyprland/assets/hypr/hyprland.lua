@@ -417,8 +417,9 @@ hl.bind("SUPER + SHIFT + P", hl.dsp.dpms({ action = "toggle" }))
 
 -- F13 toggles Superwhisper dictation: press to start, press again to stop.
 -- The G502 X Plus sniper button sends F13 (profile 1, set with `solaar profiles`).
+-- XKB names that key XF86Tools, so bind its code (evdev 183 + 8).
 -- Superwhisper's own shortcuts are hold-only for this, so this calls its CLI.
-hl.bind("F13", hl.dsp.exec_cmd("superwhisper record"), { description = "Toggle dictation" })
+hl.bind("code:191", hl.dsp.exec_cmd("superwhisper record"), { description = "Toggle dictation" })
 
 -- Superwhisper dictation keys. The app writes its binds to this file from its
 -- settings (modules/desktop/features/apps/superwhisper.nix), because this
