@@ -5,13 +5,9 @@
   # Video players and games that hold an idle inhibitor keep them on.
   flake.modules.homeManager.desktop-feature-idle = { pkgs, ... }:
     let
-      # hypridle runs under both compositors. Hyprland's Lua config takes
-      # dispatchers as Lua calls; niri wakes the screens on any input by itself.
+      # Hyprland's Lua config takes dispatchers as Lua calls.
       screens = pkgs.writeShellScript "screens" ''
-        case "$XDG_CURRENT_DESKTOP" in
-          Hyprland) hyprctl dispatch "hl.dsp.dpms({ action = \"$1\" })" ;;
-          niri) [ "$1" = off ] && niri msg action power-off-monitors ;;
-        esac
+        hyprctl dispatch "hl.dsp.dpms({ action = \"$1\" })"
       '';
       # ~/.config/hypr is one store symlink, so Home Manager can't add
       # hypridle.conf inside it. Hand hypridle a store file instead.

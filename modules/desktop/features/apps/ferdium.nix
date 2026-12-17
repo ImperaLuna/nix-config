@@ -75,8 +75,8 @@
 
       exec = "env ELECTRON_OZONE_PLATFORM_HINT=x11 ${lib.getExe' ferdium "ferdium"}";
 
-      # Ferdium shows its window for a link, but niri gives that window no
-      # focus, so Nova shows and focuses it first (from the tray too) and the
+      # Ferdium shows its window for a link, but the compositor may not
+      # focus it, so Nova shows and focuses it first (from the tray too) and the
       # link then switches the service. A cold Ferdium starts minimized and
       # drops a link that arrives before its services load, so start it
       # through its autostart unit and repeat the link for a while. Once one

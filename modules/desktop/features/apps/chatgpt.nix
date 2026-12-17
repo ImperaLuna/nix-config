@@ -7,7 +7,7 @@
   in
   {
     home.packages = [
-      # niri needs an explicit secret backend so Electron can save sign-in.
+      # Hyprland needs an explicit secret backend so Electron can save sign-in.
       (agents.chatgpt.override {
         commandLineArgs = "--password-store=gnome-libsecret";
       })

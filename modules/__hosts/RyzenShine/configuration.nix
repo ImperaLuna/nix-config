@@ -60,7 +60,7 @@ in
   # Nova Files is the picker of other apps' Open and Save dialogs.
   programs.nova-files = {
     filePicker.enable = true;
-    filePicker.desktops = [ "niri" "hyprland" ];
+    filePicker.desktops = [ "hyprland" ];
   };
 
   programs.nova-bench = {
@@ -78,12 +78,10 @@ in
   };
 
   # The picker is the standalone Nova Files backend ("novafiles"), with GTK as
-  # the fallback. Nova's features.files sets "nova;gtk" on both desktops and
-  # nixpkgs' niri module sets "gtk" (useNautilus is off), all at the same
-  # priority, so force it.
-  xdg.portal.config = lib.genAttrs [ "niri" "hyprland" ] (_: {
-    "org.freedesktop.impl.portal.FileChooser" = lib.mkForce "novafiles;gtk";
-  });
+  # the fallback. Nova's features.files sets "nova;gtk" at the same priority,
+  # so force it.
+  xdg.portal.config.hyprland."org.freedesktop.impl.portal.FileChooser" =
+    lib.mkForce "novafiles;gtk";
 
   # nova-rebuild and nova-bench are private repos. `upgrade` fetches them with
   # gh's token, but `sudo nixos-rebuild` and nixos-apply evaluate as root,
@@ -271,9 +269,9 @@ in
   # GPU — nvidia proprietary driver
   # ===================================================================
   services.xserver.videoDrivers = [ "nvidia" ];
-  # Niri is the daily session. sddmSessionDir above hides the plain
-  # Hyprland entry so only the recommended UWSM one is offered.
-  services.displayManager.defaultSession = "niri";
+  # sddmSessionDir above hides the plain Hyprland entry so only the
+  # recommended UWSM one is offered.
+  services.displayManager.defaultSession = "hyprland-uwsm";
   services.displayManager.sddm = {
     enable = true;
     wayland.enable = true;

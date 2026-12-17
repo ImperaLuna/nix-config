@@ -22,7 +22,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("nova")
     -- Xwayland lists the 1440p Samsung first and sets no primary, so Wine
     -- games size themselves to 2560x1440 and draw in a corner of the OLED.
-    -- Keep the OLED primary (script lives in the niri feature).
+    -- Keep the OLED primary (script lives in the hyprland feature).
     hl.exec_cmd("xwayland-primary")
 end)
 -- Tray apps (Discord, Ferdium) start from ~/.config/autostart, after Nova.
@@ -73,7 +73,7 @@ hl.config({
         },
     },
     animations = { enabled = true },
-    -- Defaults match the niri config: half-width columns, presets of 1/3,
+    -- Half-width columns, presets of 1/3,
     -- 1/2, 2/3 and full, and the view scrolls just enough to fit focus.
     -- Leave binds.movefocus_cycles_fullscreen off, so SUPER + arrows on a
     -- fullscreen game jump to the other monitor instead of scrolling away.
@@ -317,7 +317,7 @@ hl.bind("SUPER + SHIFT + CTRL + K", hl.dsp.window.move({ monitor = "u", follow =
 hl.bind("SUPER + SHIFT + CTRL + L", hl.dsp.window.move({ monitor = "r", follow = true }))
 hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { description = "Move window", mouse = true })
 hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { description = "Resize window", mouse = true })
--- Scrolling columns, on the same keys as the niri config.
+-- Scrolling columns.
 hl.bind("SUPER + minus", hl.dsp.layout("colresize -0.1"), { repeating = true })
 hl.bind("SUPER + equal", hl.dsp.layout("colresize +0.1"), { repeating = true })
 hl.bind("SUPER + R", hl.dsp.layout("colresize +conf"))
@@ -340,7 +340,7 @@ hl.bind("SUPER + U", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind("SUPER + I", hl.dsp.focus({ workspace = "e-1" }))
 -- SUPER + wheel walks the scrolling columns; add SHIFT to switch workspaces.
 -- The binds take every wheel tick, so nothing reaches the app, and act at
--- most once per 150 ms like the niri cooldown.
+-- most once per 150 ms.
 local wheel_cooling = false
 
 -- The scrolling focus message warps the cursor to the new window's middle,
