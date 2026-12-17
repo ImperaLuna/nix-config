@@ -415,9 +415,10 @@ hl.bind("SUPER + ALT + L", hl.dsp.exec_cmd("nova lock"))
 hl.bind("SUPER + SHIFT + E", hl.dsp.exit())
 hl.bind("SUPER + SHIFT + P", hl.dsp.dpms({ action = "toggle" }))
 
--- Front thumb button toggles Superwhisper dictation: click to start, click to stop.
--- Superwhisper's own mouse shortcut is hold-only, so this calls its CLI.
-hl.bind("mouse:276", hl.dsp.exec_cmd("superwhisper record"), { description = "Toggle dictation" })
+-- F13 toggles Superwhisper dictation: press to start, press again to stop.
+-- The G502 X Plus sniper button sends F13 (profile 1, set with `solaar profiles`).
+-- Superwhisper's own shortcuts are hold-only for this, so this calls its CLI.
+hl.bind("F13", hl.dsp.exec_cmd("superwhisper record"), { description = "Toggle dictation" })
 
 -- Superwhisper dictation keys. The app writes its binds to this file from its
 -- settings (modules/desktop/features/apps/superwhisper.nix), because this

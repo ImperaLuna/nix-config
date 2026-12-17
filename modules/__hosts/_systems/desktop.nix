@@ -5,7 +5,6 @@
     imports = [
       ./features/hyprland.nix
       ./features/input-remap.nix
-      ./features/mouse-config.nix
       ./features/virtualisation.nix
       ./features/remote-access.nix
       ./features/syncthing.nix
