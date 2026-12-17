@@ -27,6 +27,8 @@ clipboard-trim-trailing-spaces = true
 
 # Keybinds
 keybind = shift+enter=text:\n
+# Ghostty defaults ctrl+enter to toggle_fullscreen. Pass it to the app instead.
+keybind = ctrl+enter=unbind
 
 # Tabs
 keybind = ctrl+shift+t=new_tab
