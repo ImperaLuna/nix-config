@@ -217,10 +217,10 @@ in
       device = "nodev";
       caelestia.enable = true;
       configurationLimit = 5;
-      # The main screen is the 4K OLED on DP-1. 2560x1440 on it came out
+      # The main screen is the 4K OLED. 2560x1440 on it came out
       # scaled and odd, so ask for native 4K first. GRUB takes the first mode
       # the GPU firmware offers, so 1440p still covers the times only the
-      # 27-inch DP-2 is awake.
+      # 27-inch Samsung is awake.
       # The RTX 4060's GOP offers nothing above 1920x1080 (GRUB `videoinfo`,
       # 2026-11-15), although the 4K OLED's EDID prefers 3840x2160. 1080p
       # scales by exactly 2 on the OLED, so it stays sharp. Without this,
@@ -277,7 +277,7 @@ in
     wayland.enable = true;
     # The default weston kiosk shell stacks every greeter window on one
     # output, so the login box can land on a screen that is asleep. The
-    # 27-inch DP-2 can also wake after the greeter starts, and that hotplug
+    # 27-inch Samsung can also wake after the greeter starts, and that hotplug
     # crashed kiosk-shell (SIGSEGV), leaving both screens black. KWin gives
     # each screen its own greeter and handles outputs that appear later.
     wayland.compositor = "kwin";

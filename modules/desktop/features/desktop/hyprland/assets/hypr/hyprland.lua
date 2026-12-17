@@ -9,10 +9,12 @@ local dropcaps = "/run/current-system/sw/bin/setpriv --ambient-caps=-all --inh-c
 -- Matched by EDID description, not connector, so moving a cable to another
 -- port keeps the layout. The 32X3A OLED is a dual-mode panel (4K 240 Hz or
 -- 1080p 480 Hz, switched in its OSD). highres takes the largest mode, then
--- the highest refresh, so both work. Every other screen (the 27-inch
--- Samsung) goes flush to its right at its best mode.
+-- the highest refresh, so both work. The 27-inch Samsung sits to its left.
+-- Any other screen goes flush to the right at its best mode.
 local main_monitor = "desc:Technical Concepts Ltd 32X3A P2623004639"
-hl.monitor({ output = main_monitor, mode = "highres", position = "1920x0", scale = 1.25, vrr = 0 })
+local side_monitor = "desc:Samsung Electric Company LS27CG51x H9JW700282"
+hl.monitor({ output = side_monitor, mode = "highres", position = "0x0", scale = 1, vrr = 0 })
+hl.monitor({ output = main_monitor, mode = "highres", position = "2560x0", scale = 1.25, vrr = 0 })
 hl.monitor({ output = "", mode = "highres", position = "auto-right", scale = 1, vrr = 0 })
 
 -- Startup. UWSM normally starts nova.service through graphical-session.target.
