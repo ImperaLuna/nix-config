@@ -46,8 +46,6 @@ in
 
   programs.nova = {
     enable = true;
-    # Workshop wallpapers through linux-wallpaperengine, on this PC only.
-    features.wallpaper-engine.enable = true;
     # Nova Files (the standalone app), default for folders. Nova's module
     # imports Nova Files' own module and installs it in this mode; `full`
     # adds what its extras need (video thumbnails, drives via udisks2).
