@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
   # ratbagd reprograms gaming mice (button maps, DPI) in their onboard memory.
@@ -18,5 +18,7 @@
       DEV
     '';
   });
+  # TEMP: verbose log while getting the G502 X Plus recognised.
+  systemd.services.ratbagd.serviceConfig.ExecStart = [ "" "${config.services.ratbagd.package}/bin/ratbagd --verbose" ];
   environment.systemPackages = [ pkgs.piper ];
 }
