@@ -277,6 +277,7 @@ end
 
 hl.bind("SUPER + B", focus_or_launch_browser)
 hl.bind("SUPER + Space", hl.dsp.exec_cmd("nova toggle launcher"), { release = true })
+hl.bind("SUPER + N", hl.dsp.exec_cmd("nova toggle notes"))
 
 -- Window management
 hl.bind("SUPER + Q", hl.dsp.window.close())
