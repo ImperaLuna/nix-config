@@ -18,6 +18,26 @@
               fetchSubmodules = true;
               hash = "sha256-C3NHOIfaWncVDIDL3++3OX/pnjvBtfb4FNKnWggrKTY=";
             };
+            # The engine hoists every #include out of its #if block to above
+            # main(). Wallpaper Engine's 2026-12-11 update includes
+            # common_softblending.h under `#if SOFTBLENDING` in the particle
+            # shaders, and that header uses SOFTBLEND_DEPTH_SAMPLER, which is
+            # only defined inside the #if. Hoisted, it fails to compile, so no
+            # particle draws and every scene with particles looks static.
+            # Compile the header only where the shader defined its sampler.
+            postPatch = (old.postPatch or "") + ''
+              substituteInPlace src/WallpaperEngine/Render/Shaders/ShaderUnit.cpp \
+                --replace-fail \
+                  'content += this->m_assetLocator.includeShader (filename);' \
+                  'content += guardSoftBlend (filename, this->m_assetLocator.includeShader (filename));' \
+                --replace-fail \
+                  '#include "WallpaperEngine/FileSystem/Container.h"' \
+                  '#include "WallpaperEngine/FileSystem/Container.h"
+              static std::string guardSoftBlend (const std::string& filename, const std::string& content) {
+                  if (filename != "common_softblending.h") return content;
+                  return "#ifdef SOFTBLEND_DEPTH_SAMPLER\n" + content + "\n#endif\n";
+              }'
+            '';
           });
         in
         prev.symlinkJoin {
