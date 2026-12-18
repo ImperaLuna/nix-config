@@ -1,11 +1,17 @@
-{ ... }:
+{ inputs, ... }:
 
 {
   flake.modules.homeManager.apps-feature-stremio = { pkgs, ... }:
   let
+    # Pinned in flake.nix (nixpkgs-stremio); see the note there.
+    stremioPkgs = import inputs.nixpkgs-stremio {
+      inherit (pkgs.stdenv.hostPlatform) system;
+      config.allowUnfree = true;
+    };
+
     trackerList = ''module.exports = [ "http://tracker.opentrackr.org:1337/announce", "http://tracker.tritan.gg:8080/announce", "http://tracker.renfei.net:8080/announce", "http://tracker.qu.ax:6969/announce", "http://tracker.dhitechnical.com:6969/announce", "http://t.overflow.biz:6969/announce", "http://bittorrent-tracker.e-n-c-r-y-p-t.net:1337/announce", "http://004430.xyz:80/announce", "http://tracker2.dler.org:80/announce", "http://tracker.dler.org:6969/announce", "http://tracker.dler.com:6969/announce", "http://tracker.bt4g.com:2095/announce", "http://tracker.waaa.moe:6969/announce", "http://tracker.skyts.net:6969/announce", "http://tr.nyacat.pw:80/announce", "udp://tracker.opentrackr.org:1337/announce", "udp://tracker.qu.ax:6969/announce", "udp://tracker.dler.org:6969/announce", "udp://opentracker.io:6969/announce", "udp://explodie.org:6969/announce" ];'';
 
-    stremioSource = pkgs.stremio-linux-shell.src;
+    stremioSource = stremioPkgs.stremio-linux-shell.src;
 
     # Each patch is skipped with a warning when upstream's server.js no longer
     # matches, so a Stremio update can't fail the whole system rebuild.
@@ -55,7 +61,7 @@
     # are made here. The stock launcher pins SERVER_PATH to its own server.js
     # with --prefix, so it can't be overridden from outside: wrap the stock
     # inner script again, with the stock wrapper's arguments and our path.
-    stockStremio = pkgs.stremio-linux-shell;
+    stockStremio = stremioPkgs.stremio-linux-shell;
     stremioNativePackage = pkgs.stdenvNoCC.mkDerivation {
       pname = "stremio-linux-shell-patched";
       inherit (stockStremio) version;
