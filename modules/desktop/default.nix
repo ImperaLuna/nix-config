@@ -10,10 +10,10 @@
       config.flake.modules.homeManager.apps-feature-discord
       config.flake.modules.homeManager.apps-feature-ferdium
       config.flake.modules.homeManager.apps-feature-excalidraw
+      config.flake.modules.homeManager.apps-feature-jellyfin
       config.flake.modules.homeManager.apps-feature-proton-pass
       config.flake.modules.homeManager.apps-feature-spotify
       config.flake.modules.homeManager.apps-feature-vscode
-      config.flake.modules.homeManager.apps-feature-stremio
       config.flake.modules.homeManager.apps-feature-superwhisper
       config.flake.modules.homeManager.desktop-feature-gtk
       config.flake.modules.homeManager.desktop-feature-cursor

@@ -67,13 +67,6 @@
       url = "github:ImperaLuna/Nova-Files/cached";
     };
 
-    # Stremio held at stremio-linux-shell 1.3.0. nixpkgs 1.3.1 (2026-12-17)
-    # moved server.js out of the package into its own fetchurl, which the
-    # server.js patch in modules/desktop/features/apps/stremio.nix copies
-    # from libexec/stremio/. Pinned by commit, so `upgrade` never moves it.
-    # Drop this and use pkgs again once that module finds server.js itself.
-    nixpkgs-stremio.url = "github:NixOS/nixpkgs/082643466abda56ec087bdb1279e1e1777d9c5ca";
-
     # Browser package consumed by modules/desktop/features/zen.
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";

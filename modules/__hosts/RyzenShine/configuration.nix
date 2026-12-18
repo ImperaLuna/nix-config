@@ -305,7 +305,18 @@ in
     powerManagement.enable = true;
     nvidiaSettings = false;
     open = false;
-    package = config.boot.kernelPackages.nvidiaPackages.stable;
+    # Pinned to 620.73.04. Since 620.85.02 (nixpkgs 2026-12-16) web views
+    # segfault inside libnvidia-eglcore while setting up GPU drawing: Steam's
+    # webhelper, Ferdium, Jellyfin, WebKitGTK. Hashes copied from nixpkgs
+    # 9166c1c. Go back to nvidiaPackages.stable once a newer driver fixes it.
+    package = config.boot.kernelPackages.nvidiaPackages.mkDriver {
+      version = "620.73.04";
+      sha256_64bit = "sha256-tfLi1dqENbMlOTBAFbib9+si/grsjNaQW3puip+bjxs=";
+      sha256_aarch64 = "sha256-45QZFS3Hs9hN4tKRrfmripADVpZQqksB7pAEZaS+XkA=";
+      openSha256 = "sha256-+GPU2bXC/QWZTt0eH3dTvI0bMAta1GCdU2WFI4E4LWE=";
+      settingsSha256 = "sha256-Wrv0F7Eo9X/0Xv5DclI9aIe3FcRtbu9okQJuWBjL8es=";
+      persistencedSha256 = "sha256-QOndl1q7veD5aB6AfEe0/K2QHR8+ftLsei/aQrUCN3Q=";
+    };
   };
 
   # GPU acceleration + 32-bit support (required for Steam/games)
