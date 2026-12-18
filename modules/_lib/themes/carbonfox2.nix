@@ -1,4 +1,4 @@
-# Carbonfox 2 — copied from the T3 Code "CarbonFox" theme: pure black, ember-tinted darks, gold accent
+# Carbonfox 2 — copied from the T3 Code "CarbonFox" theme: pure black, ember-tinted darks, orange accent
 rec {
   # ── Backgrounds ───────────────────────────────────────────────────────────
   bg        = "#000000";  # main background (pure black)
@@ -10,8 +10,8 @@ rec {
   fgDim     = "#80736F";  # visible-but-muted: comments, autosuggestions
 
   # ── Accents ───────────────────────────────────────────────────────────────
-  primary   = "#D1B100";  # gold — main accent, keywords, highlights
-  secondary = "#FD7014";  # orange — secondary accent, vim visual mode
+  primary   = "#FD7014";  # orange — main accent, keywords, highlights
+  secondary = "#be95ff";  # purple — secondary accent, vim visual mode
 
   # ── Functional ────────────────────────────────────────────────────────────
   info      = "#00ADB5";  # teal — commands, info, escape sequences
