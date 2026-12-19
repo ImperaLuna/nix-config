@@ -12,6 +12,7 @@
       config.flake.modules.homeManager.apps-feature-excalidraw
       config.flake.modules.homeManager.apps-feature-jellyfin
       config.flake.modules.homeManager.apps-feature-proton-pass
+      config.flake.modules.homeManager.apps-feature-qbittorrent
       config.flake.modules.homeManager.apps-feature-spotify
       config.flake.modules.homeManager.apps-feature-vscode
       config.flake.modules.homeManager.apps-feature-superwhisper
