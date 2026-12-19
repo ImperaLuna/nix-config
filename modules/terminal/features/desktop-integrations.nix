@@ -13,8 +13,20 @@
       yaziLauncher = pkgs.writeShellScriptBin "yazi-launch" ''
         exec ${pkgs.ghostty}/bin/ghostty -e ${pkgs.yazi}/bin/yazi "$@"
       '';
+      # Shadow a package's desktop file with a NoDisplay copy, so it stays
+      # a file handler but leaves the launcher.
+      hideDesktopFile = pkg: file: {
+        "applications/${file}".source = pkgs.runCommand "hidden-${file}" { } ''
+          sed 's/^\[Desktop Entry\]$/[Desktop Entry]\nNoDisplay=true/' \
+            ${pkg}/share/applications/${file} > $out
+        '';
+      };
     in
     {
+      xdg.dataFile =
+        hideDesktopFile pkgs.mpv "mpv.desktop"
+        // hideDesktopFile config.programs.nixvim.build.package "org.neovim.nvim.desktop";
+
       home.packages = [
         btopLauncher
         nvimLauncher
