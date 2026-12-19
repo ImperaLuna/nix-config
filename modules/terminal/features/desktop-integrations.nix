@@ -24,8 +24,7 @@
     in
     {
       xdg.dataFile =
-        hideDesktopFile pkgs.mpv "mpv.desktop"
-        // hideDesktopFile config.programs.nixvim.build.package "org.neovim.nvim.desktop";
+        hideDesktopFile config.programs.nixvim.build.package "org.neovim.nvim.desktop";
 
       home.packages = [
         btopLauncher
