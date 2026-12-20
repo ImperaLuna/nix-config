@@ -366,8 +366,8 @@ in
   # ===================================================================
   # FIREWALL
   # ===================================================================
-  # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
+  networking.firewall.allowedTCPPorts = [ 8096 ];  # Jellyfin web and apps
+  networking.firewall.allowedUDPPorts = [ 7359 ];  # Jellyfin discovery on the LAN
   # networking.firewall.enable = false;
 
   # ===================================================================
