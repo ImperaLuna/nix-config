@@ -366,7 +366,7 @@ in
   # ===================================================================
   # FIREWALL
   # ===================================================================
-  networking.firewall.allowedTCPPorts = [ 8096 ];  # Jellyfin web and apps
+  networking.firewall.allowedTCPPorts = [ 8096 5055 ];  # Jellyfin web and apps, Seerr for TV apps like Wholphin
   networking.firewall.allowedUDPPorts = [ 7359 ];  # Jellyfin discovery on the LAN
   # networking.firewall.enable = false;
 
