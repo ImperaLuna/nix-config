@@ -98,11 +98,11 @@
         # it on claude.ai gets the same skills synced into Claude Code. The links
         # above already provide them here, so keep the synced copies off.
         # Claude Code owns settings.json, so only these keys are touched. A
-        # second account's config dir (~/.claude-personal) gets the same, when
-        # the host has one.
+        # second account's config dir (~/.claude-personal or ~/.claude-work)
+        # gets the same, when the host has one.
         home.activation.skillsSyncedPluginsOff = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
           mkdir -p "$HOME/.claude"
-          for dir in "$HOME/.claude" "$HOME/.claude-personal"; do
+          for dir in "$HOME/.claude" "$HOME/.claude-personal" "$HOME/.claude-work"; do
             [ -d "$dir" ] || continue
             settings="$dir/settings.json"
             [ -s "$settings" ] || echo '{}' > "$settings"

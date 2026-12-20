@@ -22,6 +22,9 @@
           "Bash(systemctl --user restart nova)"
           "Bash(nova-dev *)"
         ];
+        # `claude` is the personal account; `claude-pinned` and `claude-work`
+        # use the work account.
+        home-manager.users.imperaluna.modules.claude-code.workAccount = true;
       }
     ];
   };
