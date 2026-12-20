@@ -71,8 +71,8 @@ in
   # oneshot that drops the page cache instead.
   systemd.tmpfiles.rules = [
     "d /run/nova-bench 0755 imperaluna users -"
-    # Owner of the /data drive root, so it is writable without sudo.
-    "d /data 0755 imperaluna users -"
+    # Owner of the /mnt/data drive root, so it is writable without sudo.
+    "d /mnt/data 0755 imperaluna users -"
   ];
   systemd.paths.nova-drop-caches = {
     wantedBy = [ "multi-user.target" ];
@@ -209,8 +209,10 @@ in
   # STORAGE
   # ===================================================================
   # The SK hynix SSD, which held Windows, is one ext4 partition labelled
-  # "data". nofail keeps boot going if the drive is missing.
-  fileSystems."/data" = {
+  # "data". nofail keeps boot going if the drive is missing. It sits under
+  # /mnt because Nova Files hides internal drives mounted anywhere outside
+  # /media, /run/media and /mnt.
+  fileSystems."/mnt/data" = {
     device = "/dev/disk/by-label/data";
     fsType = "ext4";
     options = [ "nofail" ];
