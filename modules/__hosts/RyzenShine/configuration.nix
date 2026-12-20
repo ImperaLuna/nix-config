@@ -376,8 +376,11 @@ in
   # ===================================================================
   # FIREWALL
   # ===================================================================
-  networking.firewall.allowedTCPPorts = [ 8096 5055 ];  # Jellyfin web and apps, Seerr for TV apps like Wholphin
+  # Media stack, temporary until it moves to the NAS. Remove all of these then.
+  networking.firewall.allowedTCPPorts = [ 8096 5055 443 ];  # Jellyfin web and apps, Seerr for TV apps like Wholphin, Caddy HTTPS for *.home.brezeanu.dev
   networking.firewall.allowedUDPPorts = [ 7359 ];  # Jellyfin discovery on the LAN
+  # Rootless Docker can only publish ports from this number up. Lowered from 1024 so Caddy can take 443.
+  boot.kernel.sysctl."net.ipv4.ip_unprivileged_port_start" = 443;
   # networking.firewall.enable = false;
 
   # ===================================================================
