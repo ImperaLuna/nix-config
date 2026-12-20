@@ -69,7 +69,11 @@ in
   # nova-bench's sudo helper fails where sudo is blocked (the Claude desktop
   # app sets no-new-privileges). Touching /run/nova-bench/drop starts a root
   # oneshot that drops the page cache instead.
-  systemd.tmpfiles.rules = [ "d /run/nova-bench 0755 imperaluna users -" ];
+  systemd.tmpfiles.rules = [
+    "d /run/nova-bench 0755 imperaluna users -"
+    # Owner of the /data drive root, so it is writable without sudo.
+    "d /data 0755 imperaluna users -"
+  ];
   systemd.paths.nova-drop-caches = {
     wantedBy = [ "multi-user.target" ];
     pathConfig.PathModified = "/run/nova-bench/drop";
@@ -202,6 +206,17 @@ in
   };
 
   # ===================================================================
+  # STORAGE
+  # ===================================================================
+  # The SK hynix SSD, which held Windows, is one ext4 partition labelled
+  # "data". nofail keeps boot going if the drive is missing.
+  fileSystems."/data" = {
+    device = "/dev/disk/by-label/data";
+    fsType = "ext4";
+    options = [ "nofail" ];
+  };
+
+  # ===================================================================
   # BOOT
   # ===================================================================
   boot.loader = {
@@ -224,19 +239,12 @@ in
       # scales by exactly 2 on the OLED, so it stays sharp. Without this,
       # `auto` can land on 1024x768, which is 4:3 and looks stretched.
       gfxmodeEfi = "1920x1080,auto";
-      # Windows and firmware settings left, NixOS in the middle as the
-      # default, generations right. The default is an index, so it moves
-      # when an extra entry is added.
+      # Firmware settings left, NixOS in the middle as the default,
+      # generations right. The default is an index, so it moves when an
+      # extra entry is added.
       extraEntriesBeforeNixOS = true;
-      default = 2;
+      default = 1;
       extraEntries = ''
-        # Windows EFI partition on the SK hynix SSD.
-        menuentry "Windows 11" --class windows {
-          insmod part_gpt
-          insmod fat
-          search --no-floppy --fs-uuid --set=root 32D4-82C0
-          chainloader /EFI/Microsoft/Boot/bootmgfw.efi
-        }
         # Reboots into the BIOS setup, like Limine's firmware entry did.
         menuentry "UEFI Firmware Settings" --class firmware {
           fwsetup
