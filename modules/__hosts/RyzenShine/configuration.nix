@@ -381,6 +381,10 @@ in
   networking.firewall.allowedUDPPorts = [ 7359 ];  # Jellyfin discovery on the LAN
   # Rootless Docker can only publish ports from this number up. Lowered from 1024 so Caddy can take 443.
   boot.kernel.sysctl."net.ipv4.ip_unprivileged_port_start" = 443;
+  # Jellyfin uses the GPU, and the NVIDIA driver creates it a few seconds after
+  # Docker starts. Without this wait, Jellyfin can't start at boot and Docker doesn't retry.
+  systemd.user.services.docker.serviceConfig.ExecStartPre =
+    "${pkgs.bash}/bin/bash -c 'for i in {1..60}; do [ -e /dev/dri/renderD128 ] && exit 0; ${pkgs.coreutils}/bin/sleep 1; done'";
   # networking.firewall.enable = false;
 
   # ===================================================================
