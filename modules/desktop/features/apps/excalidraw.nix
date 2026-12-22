@@ -8,11 +8,11 @@
         hash = "sha256-QPlV2+tBJZgnU8+WvkNreaGXQez+LndL7y1hPE440Gg=";
       };
 
-      # Helium comes from desktop-feature-helium, so use it from PATH.
+      # Ardia comes from desktop-feature-ardia, so use it from PATH.
       excalidraw = pkgs.writeShellApplication {
         name = "excalidraw";
         text = ''
-          exec helium --class=Excalidraw --app=https://excalidraw.com/ "$@"
+          exec ardia --app=https://excalidraw.com/ "$@"
         '';
       };
     in
@@ -26,7 +26,8 @@
         icon = "${icon}";
         categories = [ "Graphics" ];
         startupNotify = true;
-        settings.StartupWMClass = "Excalidraw";
+        # Ardia ignores --class for app windows and names them after the site.
+        settings.StartupWMClass = "chrome-excalidraw.com__-Default";
       };
     };
 }

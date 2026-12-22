@@ -74,6 +74,13 @@
       inputs.home-manager.follows = "home-manager";
     };
 
+    # Browser package consumed by modules/desktop/features/desktop/ardia.
+    # Repackages the official release tarball, so nothing compiles here.
+    ardia = {
+      url = "github:ardia-browser/ardia";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
   };
 
   outputs =

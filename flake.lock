@@ -48,6 +48,26 @@
         "type": "github"
       }
     },
+    "ardia": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797943927,
+        "narHash": "sha256-ZNVLAp0mT0CftuzTFG2IP/5TKSlB6R7/HDIzv168Ke0=",
+        "owner": "ardia-browser",
+        "repo": "ardia",
+        "rev": "25dbf627204f3b2d2c9782ebde02c9ea147848d5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ardia-browser",
+        "repo": "ardia",
+        "type": "github"
+      }
+    },
     "bun2nix": {
       "inputs": {
         "flake-parts": [
@@ -493,6 +513,7 @@
     },
     "root": {
       "inputs": {
+        "ardia": "ardia",
         "caelestia-grub": "caelestia-grub",
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
