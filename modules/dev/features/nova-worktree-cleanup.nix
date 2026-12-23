@@ -1,16 +1,16 @@
 { ... }:
 
 {
-  # Removes Nova worktrees (~/Projects/Nova-Desktop/Nova/.worktrees and Claude Code's
-  # .claude/worktrees) whose pull request is merged or closed. Claude
-  # threads add them to test on this machine and often end before their PR
-  # does, so nobody removes them by hand (about 1 GB each). A worktree with
-  # no PR (a local experiment) or an open one stays, and so does one a
-  # process is working in. Uncommitted changes are saved as a patch first.
-  # It also empties Nova's git-ignored scratch dir (~/Projects/Nova-Desktop/Nova/.scratch)
-  # of entries untouched for a week, and removes stray ~/Projects/nova-*
-  # folders, which Nova's AGENTS.md forbids, after the same week.
-  # And it fast-forwards ~/Projects/Nova-Desktop/Nova to GitHub's main, so local Claude
+  # Removes Nova worktrees (.worktrees and Claude Code's .claude/worktrees in
+  # ~/Projects/Nova-Desktop/Nova) whose pull request is merged or closed.
+  # Claude threads add them to test on this machine and often end before their
+  # PR does, so nobody removes them by hand (about 1 GB each). A worktree with
+  # no PR (a local experiment) or an open one stays, and so does one a process
+  # is working in. Uncommitted changes are saved as a patch first.
+  # It also empties the checkout's git-ignored .scratch dir of entries
+  # untouched for a week, and removes stray ~/Projects/nova-* folders, which
+  # Nova's AGENTS.md forbids, after the same week.
+  # And it fast-forwards the checkout to GitHub's main, so local Claude
   # sessions read the current AGENTS.md (IMP-220); when it can't (another
   # branch checked out, uncommitted changes, local commits), it warns in the
   # journal and with a notification instead.
