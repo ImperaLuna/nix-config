@@ -16,22 +16,6 @@
         "type": "github"
       }
     },
-    "advisory-db_2": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1793868649,
-        "narHash": "sha256-XNUzGZxBTVaXylz6WaPGINg277fUsLaoHgJnE59v420=",
-        "owner": "rustsec",
-        "repo": "advisory-db",
-        "rev": "26fd2d43f7280a1fb925a3743ec463017afe7119",
-        "type": "github"
-      },
-      "original": {
-        "owner": "rustsec",
-        "repo": "advisory-db",
-        "type": "github"
-      }
-    },
     "ardia": {
       "inputs": {
         "nixpkgs": [
@@ -39,11 +23,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797980300,
-        "narHash": "sha256-MLK6TS+Ze5kugRnnczvPSCMjbcktjRymyMHKYbbRJHM=",
+        "lastModified": 1798024254,
+        "narHash": "sha256-fv2bfoYhdfnyTKrfR8WwPaSIjMUUfddXnWUpszx0ll4=",
         "owner": "ardia-browser",
         "repo": "ardia",
-        "rev": "cd5107f7500f7f5968c436b730c0a2d944a4ce2a",
+        "rev": "1c675445b80ff272dd425d23cc4bfc496d936c2e",
         "type": "github"
       },
       "original": {
@@ -262,11 +246,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1797975746,
-        "narHash": "sha256-7DqjXdlPtGwW09fPJR/hLtpZmwgm03xjD84WLHmoa7Q=",
+        "lastModified": 1798005845,
+        "narHash": "sha256-rIsZCNtX69UwUtzWCSPoAKdZxHiAnJx0MHiueylEz7o=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "e65d872d22b361e66b43e634acff8b1dc069a2e0",
+        "rev": "e5e483bbf77175d7f71e3e656021c6644bd2f774",
         "type": "github"
       },
       "original": {
@@ -436,16 +420,15 @@
     },
     "nova-files_2": {
       "inputs": {
-        "advisory-db": "advisory-db_2",
         "crane": "crane_2",
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1797990128,
-        "narHash": "sha256-FaNkrnGpg+12O0R5hheOkEN1Bfq9e3txfbPzPyi3waA=",
+        "lastModified": 1798015261,
+        "narHash": "sha256-BE4o6WL87x1yESTn3xhGd9BGa/ZD9jblxRjSpRoBBQk=",
         "owner": "ImperaLuna",
         "repo": "Nova-Files",
-        "rev": "3852e5bf89ea457b8a847bacc147816419ee7ed6",
+        "rev": "fd3c4abfe925179d690eead535170ad94956e329",
         "type": "github"
       },
       "original": {
@@ -553,11 +536,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797964808,
-        "narHash": "sha256-Fquw5FRTtjg0m2t3uTzQ/EiHMNWqbq1P8KQjNVP951Y=",
+        "lastModified": 1798002116,
+        "narHash": "sha256-9jW0w9zu8jpfkimW4lPRvefMLYd8xzh6ZC0Ci0JNBMw=",
         "owner": "0xc000022070",
         "repo": "zen-browser-flake",
-        "rev": "e88cbfb2d6aa458f2878a39af39ce951b98cfc08",
+        "rev": "cb75f999cdc39fb1640c4fb54b7c70ca580adf2e",
         "type": "github"
       },
       "original": {
