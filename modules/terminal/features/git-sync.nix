@@ -38,7 +38,15 @@
               --format "%w%f" --exclude '\.git' -t "$1" 2>/dev/null
           }
 
-          "$GIT_SYNC_COMMAND" -n -s
+          # git-sync exits 3 when it can't reach GitHub, e.g. right after the
+          # laptop wakes. Retry on the next round. Anything else needs a human.
+          sync_repo() {
+            local rc=0
+            "$GIT_SYNC_COMMAND" -n -s || rc=$?
+            if [ "$rc" -ne 0 ] && [ "$rc" -ne 3 ]; then exit "$rc"; fi
+          }
+
+          sync_repo
 
           while true; do
             changed=$(watch "$GIT_SYNC_INTERVAL" || true)
@@ -51,7 +59,7 @@
               while [ -n "$(watch "$GIT_SYNC_DELAY" || true)" ]; do :; done
               echo "Syncing"
             fi
-            "$GIT_SYNC_COMMAND" -n -s
+            sync_repo
           done
         '';
       };
