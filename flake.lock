@@ -457,11 +457,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1797986115,
-        "narHash": "sha256-xJUGmH44sVkRv810ZlobLRmfsuRjhi/ZkVcWjMBDTUU=",
+        "lastModified": 1797990128,
+        "narHash": "sha256-FaNkrnGpg+12O0R5hheOkEN1Bfq9e3txfbPzPyi3waA=",
         "owner": "ImperaLuna",
         "repo": "Nova-Files",
-        "rev": "e299ce462f7baff7a069652a771ed5349ff8e67e",
+        "rev": "3852e5bf89ea457b8a847bacc147816419ee7ed6",
         "type": "github"
       },
       "original": {
