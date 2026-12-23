@@ -447,11 +447,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798025272,
-        "narHash": "sha256-eQrPW/L9bhd7ttQa2u3Vv+UfXvNB+P7nrreLPshVchs=",
+        "lastModified": 1798027658,
+        "narHash": "sha256-YNWReTidrrpUkSIKSpURi4rJo78YAardYWTTWI13C1k=",
         "owner": "ImperaLuna",
         "repo": "Nova",
-        "rev": "5864e47fd2e5737ab643a4d40251b63646a14e21",
+        "rev": "02c66cba152f7ba6d28971d237d7be504d2de151",
         "type": "github"
       },
       "original": {
