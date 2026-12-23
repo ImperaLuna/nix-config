@@ -244,7 +244,7 @@ in
     autoload -Uz add-zsh-hook
     add-zsh-hook precmd _nova_dev_bin_first
     function nova-dev() {
-      local main="''${NOVA_DEV_DIR:-$HOME/Projects/Nova}"
+      local main="''${NOVA_DEV_DIR:-$HOME/Projects/Nova-Desktop/Nova}"
       local pr="$1"
       if [[ $# -ne 1 || "$pr" != <-> ]]; then
         print -u2 "usage: nova-dev <PR number>"

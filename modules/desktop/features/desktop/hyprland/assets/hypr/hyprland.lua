@@ -99,6 +99,9 @@ hl.config({
     -- about wide color without 10-bit.
     render = { cm_auto_hdr = 0 },
     misc = {
+        -- Lets a lock screen that crashed lock again. Without it, a crash leaves
+        -- only a text console.
+        allow_session_lock_restore = true,
         disable_hyprland_logo = true,
         disable_splash_rendering = true,
         animate_manual_resizes = false,
@@ -124,9 +127,6 @@ hl.animation({ leaf = "border", enabled = true, speed = 3, bezier = "default" })
 
 -- Shell integration. Nova does not install this rule itself yet.
 hl.layer_rule({ match = { namespace = "^(nova-.*)$" }, no_anim = true })
--- Nova's own Hyprland rules, shipped by its NixOS module (lets a restarted
--- lock screen lock again). pcall keeps the config loading if the file is gone.
-pcall(require, "/etc/xdg/nova/hyprland.lua")
 
 -- Window rules
 -- Keep Steam's loading popup from showing wallpaper through its main window

@@ -1,16 +1,16 @@
 { ... }:
 
 {
-  # Removes Nova worktrees (~/Projects/Nova/.worktrees and Claude Code's
+  # Removes Nova worktrees (~/Projects/Nova-Desktop/Nova/.worktrees and Claude Code's
   # .claude/worktrees) whose pull request is merged or closed. Claude
   # threads add them to test on this machine and often end before their PR
   # does, so nobody removes them by hand (about 1 GB each). A worktree with
   # no PR (a local experiment) or an open one stays, and so does one a
   # process is working in. Uncommitted changes are saved as a patch first.
-  # It also empties Nova's git-ignored scratch dir (~/Projects/Nova/.scratch)
+  # It also empties Nova's git-ignored scratch dir (~/Projects/Nova-Desktop/Nova/.scratch)
   # of entries untouched for a week, and removes stray ~/Projects/nova-*
   # folders, which Nova's AGENTS.md forbids, after the same week.
-  # And it fast-forwards ~/Projects/Nova to GitHub's main, so local Claude
+  # And it fast-forwards ~/Projects/Nova-Desktop/Nova to GitHub's main, so local Claude
   # sessions read the current AGENTS.md (IMP-220); when it can't (another
   # branch checked out, uncommitted changes, local commits), it warns in the
   # journal and with a notification instead.
@@ -20,10 +20,13 @@
         name = "nova-worktree-cleanup";
         runtimeInputs = with pkgs; [ coreutils findutils gawk gh git gnugrep libnotify ];
         text = ''
-          repo="$HOME/Projects/Nova"
+          repo="$HOME/Projects/Nova-Desktop/Nova"
           github_repo="ImperaLuna/Nova"
           patches="''${XDG_STATE_HOME:-$HOME/.local/state}/nova-worktree-cleanup"
-          [ -e "$repo/.git" ] || exit 0
+          if [ ! -e "$repo/.git" ]; then
+            echo "<4>No Nova checkout at $repo, so nothing was cleaned or updated."
+            exit 0
+          fi
           mkdir -p "$patches"
 
           # A journal warning (systemd reads the <4> prefix) and a notification.
@@ -36,7 +39,7 @@
           # `-F /dev/null` and an agent a timer may not have.
           if ! git -C "$repo" -c credential.helper= -c credential.helper='!gh auth git-credential' \
             fetch --quiet "https://github.com/$github_repo.git" main:refs/remotes/origin/main; then
-            warn "Can't fetch main from GitHub; ~/Projects/Nova stays where it is."
+            warn "Can't fetch main from GitHub; $repo stays where it is."
           elif branch=$(git -C "$repo" branch --show-current) && [ "$branch" != main ]; then
             warn "$repo has ''${branch:-a detached HEAD} checked out, not main, so it isn't kept current. Check out main there."
           elif [ -n "$(git -C "$repo" status --porcelain --untracked-files=no)" ]; then
