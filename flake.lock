@@ -23,11 +23,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798024254,
-        "narHash": "sha256-fv2bfoYhdfnyTKrfR8WwPaSIjMUUfddXnWUpszx0ll4=",
+        "lastModified": 1798025580,
+        "narHash": "sha256-bfgDSDoG1dJF1F+xZTF6tlwbYY5+EkEoyhPOwfq/gNY=",
         "owner": "ardia-browser",
         "repo": "ardia",
-        "rev": "1c675445b80ff272dd425d23cc4bfc496d936c2e",
+        "rev": "d52e795e30a06ff34e6c35c3ee93262ee1dcec98",
         "type": "github"
       },
       "original": {
