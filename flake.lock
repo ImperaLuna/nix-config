@@ -32,22 +32,6 @@
         "type": "github"
       }
     },
-    "advisory-db_3": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797805362,
-        "narHash": "sha256-NBJzPV3HoEkv0tD3HgQ3+Y1iALv5GtAy8baLsbf4TZo=",
-        "owner": "rustsec",
-        "repo": "advisory-db",
-        "rev": "6fe4086e32f60eab01f048dee05c271c9b681994",
-        "type": "github"
-      },
-      "original": {
-        "owner": "rustsec",
-        "repo": "advisory-db",
-        "type": "github"
-      }
-    },
     "ardia": {
       "inputs": {
         "nixpkgs": [
@@ -473,7 +457,6 @@
     },
     "nova-rebuild": {
       "inputs": {
-        "advisory-db": "advisory-db_3",
         "crane": "crane_3",
         "nixpkgs": "nixpkgs_5",
         "nova-files": [
@@ -481,11 +464,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797991070,
-        "narHash": "sha256-5naRmn38n+bs1tJ9WpNey7aYWOFPMkoSxI5JIcAEcl0=",
+        "lastModified": 1797997066,
+        "narHash": "sha256-EhSKKVcyarMStC65rmDUjCF4bXzrruY37uUTD6+NNzM=",
         "owner": "ImperaLuna",
         "repo": "Nova",
-        "rev": "ea0bc67a6595798a82dda9babf48eb1e4843bf56",
+        "rev": "2df79f9fab08b84aecadf150fae484850965b744",
         "type": "github"
       },
       "original": {
