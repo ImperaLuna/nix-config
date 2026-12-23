@@ -125,9 +125,6 @@ hl.animation({ leaf = "workspaces", enabled = true, speed = 5, bezier = "default
 hl.animation({ leaf = "fade", enabled = true, speed = 3, bezier = "default" })
 hl.animation({ leaf = "border", enabled = true, speed = 3, bezier = "default" })
 
--- Shell integration. Nova does not install this rule itself yet.
-hl.layer_rule({ match = { namespace = "^(nova-.*)$" }, no_anim = true })
-
 -- Window rules
 -- Keep Steam's loading popup from showing wallpaper through its main window
 -- during the handoff. Normal blur and animations remain enabled.
